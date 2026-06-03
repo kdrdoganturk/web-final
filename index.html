@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayal Cafe & Restaurant</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+
+<style>
+/* ═══════════════════════════════
+RESET & BASE
+═══════════════════════════════ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#070605;
+  color:#F5EFE2;
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+  overflow-y:hidden;
+}
+
+body.loaded{
+  overflow-y:auto;
+}
+
+/* ═══════════════════════════════
+CURSOR
+═══════════════════════════════ */
+.cursor{
+  width:20px;
+  height:20px;
+  border:1.5px solid #C9A84C;
+  border-radius:50%;
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:999999;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:difference;
+  transition: width .3s, height .3s;
+}
+
+/* ═══════════════════════════════
+SİNEMATİK SPLASH
+═══════════════════════════════ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: linear-gradient(rgba(7, 6, 5, 0.85), rgba(7, 6, 5, 0.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.loader-ring {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(201, 168, 76, 0.08);
+  border-radius: 50%;
+  border-top: 1.5px solid #C9A84C;
+  animation: spin 2.5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.splash-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.splash h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(40px, 8vw, 110px);
+  font-weight: 400;
+  letter-spacing: 16px;
+  color: #F5E6C0;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-left: 16px;
+  text-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+
+@media(min-width: 768px) {
+  .splash h1 { letter-spacing: 24px; margin-left: 24px; }
+}
+
+.splash p {
+  color: #C9A84C;
+  font-size: 10px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  margin-top: 20px;
+  margin-left: 10px;
+  opacity: 0.9;
+}
+
+/* ═══════════════════════════════
+MAIN CONTENT STYLES
+═══════════════════════════════ */
+.main{
+  opacity:0;
+  transform:scale(.98);
+  filter:blur(5px);
+  transition: opacity 1.5s ease, transform 1.5s ease, filter 1.5s ease;
+}
+
+.main.show{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+}
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  padding:20px 25px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, rgba(7,6,5,.98) 0%, rgba(7,6,5,.85) 100%);
+  backdrop-filter:blur(14px);
+  border-bottom: 1px solid rgba(201,168,76,.15);
+}
+
+@media(min-width: 768px) {
+  nav {
+    flex-direction: row;
+    padding: 28px 60px;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(7,6,5,.96) 0%, transparent 100%);
+  }
+}
+
+.nav-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  letter-spacing:4px;
+  color:#F5E6C0;
+  text-align: center;
+}
+
+@media(min-width: 768px) {
+  .nav-logo-text { font-size:34px; text-align: left; }
+}
+
+.nav-logo-sub{
+  font-size:8px;
+  letter-spacing:5px;
+  opacity:.6;
+  text-transform:uppercase;
+  text-align: center;
+}
+
+@media(min-width: 768px) {
+  .nav-logo-sub { text-align: left; }
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+}
+
+.hero-bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(7,6,5,.88) 0%, rgba(7,6,5,.35) 50%, rgba(7,6,5,1) 100%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:120px 24px 40px 24px;
+}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(50px, 9vw, 130px);
+  line-height: 1;
+  font-weight:300;
+}
+
+.hero-title em{
+  color:#C9A84C;
+  font-style:italic;
+}
+
+.hero-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  padding:16px 36px;
+  margin-top:30px;
+  border:1px solid #C9A84C;
+  color:white;
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:.5s;
+  background: rgba(201,168,76,.05);
+}
+
+@media(min-width: 768px) {
+  .hero-cta { padding:18px 48px; margin-top:40px; }
+}
+
+.hero-cta:hover{
+  background:#C9A84C;
+  color:black;
+  transform:translateY(-3px);
+  box-shadow: 0 0 40px rgba(201,168,76,.35);
+}
+
+/* SABİT EKRAN SİPARİŞ BUTONU */
+.sticky-order-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  background: #0f0d0a;
+  border: 1px solid #C9A84C;
+  color: #F5E6C0;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+@media(min-width: 768px) {
+  .sticky-order-btn { bottom: 40px; right: 40px; padding: 14px 28px; font-size: 11px; }
+}
+
+.sticky-order-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sticky-order-btn i {
+  font-size: 18px;
+  color: #C9A84C;
+  animation: pulseIcon 2s infinite;
+}
+
+.sticky-order-btn:hover {
+  background: #C9A84C;
+  color: #070605;
+  box-shadow: 0 15px 40px rgba(201, 168, 76, 0.3);
+  transform: translateY(-4px);
+}
+
+.sticky-order-btn:hover i {
+  color: #070605;
+  animation: none;
+}
+
+@keyframes pulseIcon {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ABOUT */
+.about{
+  padding:80px 25px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+  align-items:center;
+  max-width:1300px;
+  margin:auto;
+}
+
+@media(min-width: 1200px) {
+  .about { grid-template-columns: 1fr 1fr; gap:100px; padding:160px 60px; }
+}
+
+.about img{
+  width:100%;
+  border:1px solid rgba(201,168,76,.2);
+  box-shadow: 0 25px 60px rgba(0,0,0,.6);
+}
+
+.section-label{
+  font-size:10px;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:#C9A84C;
+}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(40px, 6vw, 65px);
+  line-height:1.1;
+  margin:20px 0;
+}
+
+.section-title em{
+  color:#C9A84C;
+}
+
+/* MENU KAYDIRMALI YAPI */
+.menu-section{
+  padding:80px 25px;
+  background:#120F0B;
+}
+
+@media(min-width: 768px) {
+  .menu-section { padding:160px 60px; }
+}
+
+.menu-slider-container {
+  overflow-x: auto;
+  padding-bottom: 25px;
+  margin-top: 40px;
+  scrollbar-width: thin;
+  scrollbar-color: #C9A84C rgba(251, 241, 219, 0.05);
+  -webkit-overflow-scrolling: touch;
+}
+
+@media(min-width: 768px) {
+  .menu-slider-container { margin-top: 70px; }
+}
+
+.menu-slider-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.menu-slider-container::-webkit-scrollbar-track {
+  background: rgba(251, 241, 219, 0.05);
+}
+
+.menu-slider-container::-webkit-scrollbar-thumb {
+  background-color: #C9A84C;
+  border-radius: 2px;
+}
+
+.menu-grid{
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-right: 25px;
+}
+
+@media(min-width: 768px) {
+  .menu-grid { gap: 24px; padding-right: 60px; }
+}
+
+.menu-card{
+  position:relative;
+  overflow:hidden;
+  width: 260px;
+  aspect-ratio:3/4;
+  border: 1px solid rgba(201,168,76,.2);
+  cursor:pointer;
+  flex-shrink: 0;
+  display: block;
+}
+
+@media(min-width: 768px) {
+  .menu-card { width: 300px; }
+}
+
+.menu-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:1s;
+}
+
+.menu-card:hover img{
+  transform:scale(1.1);
+}
+
+.menu-card-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(0deg, rgba(7,6,5,.98) 0%, rgba(7,6,5,.3) 60%, transparent 100%);
+  display:flex;
+  align-items:flex-end;
+  padding:25px;
+}
+
+@media(min-width: 768px) {
+  .menu-card-overlay { padding:30px; }
+}
+
+.menu-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;
+  color: #F5E6C0;
+}
+
+@media(min-width: 768px) {
+  .menu-card-title { font-size:30px; }
+}
+
+/* GALLERY */
+.gallery-section{
+  padding:80px 25px;
+  text-align:center;
+}
+
+@media(min-width: 768px) {
+  .gallery-section { padding:160px 60px; }
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:15px;
+  margin-top:40px;
+}
+
+@media(min-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap:20px; }
+}
+
+@media(min-width: 1200px) {
+  .gallery-grid { grid-template-columns: repeat(5, 1fr); height:450px; margin-top:70px; }
+}
+
+.gallery-item{
+  overflow:hidden;
+  cursor:pointer;
+  border: 1px solid rgba(201,168,76,.2);
+  aspect-ratio: 1/1;
+}
+
+@media(min-width: 1200px) {
+  .gallery-item { aspect-ratio: auto; }
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter: brightness(.7) sepia(.15);
+  transition:.8s;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.06);
+  filter: brightness(1) sepia(0);
+}
+
+/* FOOTER */
+footer{
+  padding:60px 25px 40px;
+  border-top: 1px solid rgba(201,168,76,.15);
+  background: #090807;
+}
+
+@media(min-width: 768px) {
+  footer { padding:120px 60px 60px; }
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media(min-width: 1200px) {
+  .footer-container { grid-template-columns: 1.2fr 1.3fr 1fr; gap: 50px; }
+}
+
+.footer-brand .logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  color:#F5E6C0;
+  line-height: 1;
+}
+
+@media(min-width: 768px) {
+  .footer-brand .logo { font-size:46px; }
+}
+
+.footer-brand .sub {
+  font-size:10px;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:#C9A84C;
+  margin-top: 8px;
+  display: block;
+}
+
+.footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #F5E6C0;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.footer-info p {
+  font-size: 13px;
+  color: #a8a29e;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Minimalist Harita Butonu */
+.map-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  background: rgba(201, 168, 76, 0.02);
+  color: #C9A84C;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  border-radius: 2px;
+}
+
+.map-link-btn i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.map-link-btn:hover {
+  background: #C9A84C;
+  color: #070605;
+  border-color: #C9A84C;
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+}
+
+.map-link-btn:hover i {
+  transform: scale(1.2);
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #a8a29e;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  font-weight: 300;
+}
+
+.social-links a i {
+  font-size: 22px;
+  color: #C9A84C;
+  transition: transform 0.4s ease;
+}
+
+.social-links a:hover {
+  color: #F5E6C0;
+}
+
+.social-links a:hover i {
+  transform: translateY(-3px) scale(1.1);
+  text-shadow: 0 0 15px rgba(201,168,76,0.6);
+}
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(251, 241, 219, 0.04);
+  text-align: center;
+}
+
+@media(min-width: 768px) {
+  .footer-bottom { margin: 80px auto 0; padding-top: 30px; }
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,.96);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:.4s;
+  padding: 20px;
+}
+
+#lightbox.open{
+  display:flex;
+}
+
+#lightbox.visible{
+  opacity:1;
+}
+
+#lightbox img{
+  max-width:100%;
+  max-height:80vh;
+  border: 1px solid #C9A84C;
+  object-fit: contain;
+}
+
+@media(min-width: 768px) {
+  #lightbox img { max-width:85vw; max-height:85vh; }
+}
+
+#lightbox-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:32px;
+  background:none;
+  border:none;
+  color:#F5E6C0;
+  cursor:pointer;
+}
+
+@media(min-width: 768px) {
+  #lightbox-close { top:40px; right:50px; font-size:42px; }
+}
+
+/* MOBİL İÇİN ÖZEL DOKUNMATİK DESTEK AYARLARI */
+@media (hover: none) {
+  .cursor {
+    display: none !important; /* Dokunmatik ekranlarda imleci gizle */
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<a href="tel:+905322740531" class="sticky-order-btn">
+  <i class="ph ph-phone-call"></i> Sipariş Hattı
+</a>
+
+<div class="splash">
+    <div class="splash-content-wrapper">
+        <div class="loader-ring"></div>
+        <div class="splash-text">
+            <h1>HAYAL</h1>
+            <p>CAFE & RESTAURANT</p>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+
+<nav>
+  <div>
+    <div class="nav-logo-text">Hayal</div>
+    <div class="nav-logo-sub">Cafe & Restaurant</div>
+  </div>
+  <div class="flex gap-6 md:gap-12 text-[10px] md:text-xs tracking-[3px] md:tracking-[4px] uppercase mt-2 md:mt-0">
+    <button onclick="scrollToSection('hakkimizda')" class="hover:text-[#C9A84C] transition-colors">Hakkımızda</button>
+    <a href="menu.html" class="hover:text-[#C9A84C] transition-colors">Menü</a>
+    <button onclick="scrollToSection('galeri')" class="hover:text-[#C9A84C] transition-colors">Galeri</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">Lezzetin<br><em>Adresi</em></h1>
+    <p class="text-stone-400 max-w-md mx-auto my-6 md:my-10 text-sm md:text-base leading-relaxed tracking-wide font-light">
+      Taze çekilmiş gurme kahve kokusu, saray mutfağından esintiler ve kusursuz bir ambiyans.
+    </p>
+    <a href="menu.html" class="hero-cta">MENÜYÜ KEŞFET</a>
+  </div>
+</section>
+
+<section id="hakkimizda" class="about">
+  <div>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80">
+  </div>
+  <div class="text-center md:text-left px-2">
+    <span class="section-label">Hikayemiz</span>
+    <h2 class="section-title">Sıcak Bir<br><em>Mola</em></h2>
+    <p class="text-stone-400 text-sm md:text-base leading-relaxed">
+      Hayal Cafe & Restaurant, Hatay Arsuz'un eşsiz dokusunda fine-dining kalitesini samimi bir kafe kültürüyle harmanlayan lüks bir buluşma noktasıdır.
+    </p>
+  </div>
+</section>
+
+<section class="menu-section">
+  <h2 class="section-title text-center">Lezzet <em>Dünyamız</em></h2>
+  <div class="menu-slider-container">
+    <div class="menu-grid">
+      <a href="menu.html#gunun-menusu" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Günün Menüsü</div></div>
+      </a>
+      <a href="menu.html#baslangiclar" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Başlangıçlar</div></div>
+      </a>
+      <a href="menu.html#fast-food" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Fast Food</div></div>
+      </a>
+      <a href="menu.html#makarnalar" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Makarnalar</div></div>
+      </a>
+      <a href="menu.html#kahvaltilar" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Kahvaltılar</div></div>
+      </a>
+      <a href="menu.html#tatlilar" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">Tatlılar</div></div>
+      </a>
+      <a href="menu.html#icecekler" class="menu-card">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80">
+        <div class="menu-card-overlay"><div class="menu-card-title">İçecekler</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" class="gallery-section">
+  <span class="section-label">Atmosfer</span>
+  <h2 class="section-title">Galeri</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox('images/hayal1.webp')"><img src="images/hayal1.webp"></div>
+    <div class="gallery-item" onclick="openLightbox('images/hayal2.webp')"><img src="images/hayal2.webp"></div>
+    <div class="gallery-item" onclick="openLightbox('images/hayal3.webp')"><img src="images/hayal3.webp"></div>
+    <div class="gallery-item" onclick="openLightbox('images/hayal4.webp')"><img src="images/hayal4.webp"></div>
+    <div class="gallery-item" onclick="openLightbox('images/hayal5.webp')"><img src="images/hayal5.webp"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-brand text-center md:text-left">
+      <div class="logo">Hayal</div>
+      <span class="sub">Cafe & Restaurant</span>
+    </div>
+    
+    <div class="footer-info text-center md:text-left">
+      <div class="footer-title">Lokasyon & Adres</div>
+      <p>Karaağaç Konarlı, 834 Sokak No.19<br>31290 Arsuz/Hatay</p>
+      
+      <a href="https://www.google.com/maps/place/Hayal+Restaurant+%26+Cafe/@36.5760035,36.1443897,17z/data=!3m1!4b1!4m6!3m5!1s0x152f59002914757b:0x61f2903367cf8fda!8m2!3d36.5760035!4d36.1469646!16s%2Fg%2F11lnx88kcg?hl=tr&entry=ttu" target="_blank" class="map-link-btn">
+        <i class="ph ph-map-pin"></i> Haritada Göster
+      </a>
+    </div>
+
+    <div class="footer-social text-center md:text-left">
+      <div class="footer-title">Sosyal Rezervasyon & Sipariş</div>
+      <div class="social-links flex flex-col items-center md:items-start gap-4">
+        <a href="tel:+905322740531">
+          <i class="ph ph-phone"></i> Sipariş: 0532 274 05 31
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=905322740531" target="_blank">
+          <i class="ph ph-whatsapp-logo"></i> WhatsApp Destek
+        </a>
+        <a href="https://www.instagram.com/hayalrestaurantcafe/" target="_blank">
+          <i class="ph ph-instagram-logo"></i> @hayalrestaurantcafe
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="text-xs tracking-[5px] text-stone-600">© 2026 Hayal Cafe & Restaurant</p>
+  </div>
+</footer>
+
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-close"><i class="ph ph-x"></i></button>
+  <img id="lightbox-img">
+</div>
+
+<script>
+/* ═══════════════════════════════
+   CINEMATIC SPLASH JS MANTIĞI
+   ═══════════════════════════════ */
+window.addEventListener("load", () => {
+  const splash = document.querySelector(".splash");
+  const main   = document.querySelector(".main");
+  const stickyBtn = document.querySelector(".sticky-order-btn");
+
+  setTimeout(() => {
+    splash.classList.add("hide");
+    if(main){
+      main.classList.add("show");
+    }
+    if(stickyBtn){
+      stickyBtn.classList.add("show");
+    }
+    document.body.classList.add("loaded");
+  }, 3200);
+});
+
+/* ═══════════════════════════════
+   LENIS SMOOTH SCROLL
+   ═══════════════════════════════ */
+const lenis = new Lenis({
+  duration:1.4,
+  smoothWheel:true
+});
+function raf(time){
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+/* ═══════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════ */
+const cursor = document.querySelector(".cursor");
+let mouseX=0; let mouseY=0;
+let currentX=0; let currentY=0;
+
+document.addEventListener("mousemove",(e)=>{
+  mouseX=e.clientX;
+  mouseY=e.clientY;
+});
+
+function animateCursor(){
+  currentX += (mouseX-currentX)*0.12;
+  currentY += (mouseY-currentY)*0.12;
+  if(cursor) {
+    cursor.style.transform = `translate(${currentX}px,${currentY}px)`;
+  }
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+/* ═══════════════════════════════
+   VANILLA TILT
+   ═══════════════════════════════ */
+if (window.innerWidth >= 768) {
+  VanillaTilt.init(document.querySelectorAll(".menu-card"), {
+    max:7,
+    speed:400,
+    perspective:1000,
+    glare:true,
+    "max-glare":0.2
+  });
+}
+
+/* ═══════════════════════════════
+   SCROLL TO SECTION
+   ═══════════════════════════════ */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el){
+    lenis.scrollTo(el, { offset:-120 });
+  }
+}
+
+/* ═══════════════════════════════
+   LIGHTBOX
+   ═══════════════════════════════ */
+function openLightbox(src){
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lightbox-img").src = src;
+  lb.Open = true; // Fallback
+  lb.classList.add("open");
+  requestAnimationFrame(()=>{
+    lb.classList.add("visible");
+  });
+}
+
+function closeLightbox(){
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("visible");
+  setTimeout(()=>{
+    lb.classList.remove("open");
+  },400);
+}
+</script>
+
+</body>
+</html>

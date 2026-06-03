@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menü | Hayal Restaurant & Cafe</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+
+  <style>
+    .playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    html {
+      scroll-behavior: initial;
+    }
+    body {
+      background-color: #0A0908;
+      color: #FDFBF7;
+    }
+    /* Kaydırma çubuğu özelleştirme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 4px;
+    }
+    /* Kategori listesi aktif sınıfı */
+    .active-category {
+      color: #D4AF37 !important;
+      border-left-color: #D4AF37 !important;
+      background-color: rgba(212, 175, 55, 0.05);
+    }
+    @media (max-width: 768px) {
+      .active-category {
+        border-left-color: transparent !important;
+        border-bottom-color: #D4AF37 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-[#0A0908]/90 border-b border-[#D4AF37]/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-4">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="block group">
+          <h1 class="playfair text-3xl md:text-4xl font-bold text-[#D4AF37] tracking-wider transition-all duration-300 group-hover:opacity-80"
+              style="text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);">
+            Hayal
+          </h1>
+          <p class="text-[9px] text-[#EADBB8] tracking-[0.3em] uppercase mt-0.5">Restaurant & Cafe</p>
+        </a>
+
+        <a href="index.html" class="flex items-center gap-2 px-5 py-2 rounded-full border border-[#D4AF37]/30 text-[#EADBB8] hover:text-[#0A0908] hover:bg-[#D4AF37] hover:border-[#D4AF37] transition-all duration-300 text-sm font-medium">
+          <i class="ph ph-arrow-left"></i> Ana Sayfa
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-12 pt-32 pb-24">
+    
+    <div class="text-center mb-16">
+      <h2 class="playfair text-4xl md:text-5xl font-bold text-[#D4AF37]">Lezzet Dünyamız</h2>
+      <div class="h-0.5 w-24 bg-[#D4AF37] mx-auto mt-4"></div>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-8 relative items-start">
+      
+      <aside class="w-full md:w-64 shrink-0 sticky top-24 z-40 bg-[#0A0908] md:bg-transparent border-b md:border-b-0 border-[#D4AF37]/10 py-2 md:py-0">
+        <div class="flex md:flex-col overflow-x-auto md:overflow-x-visible whitespace-nowrap md:whitespace-normal gap-1 md:gap-2 no-scrollbar px-2 md:px-0">
+          
+          <button onclick="scrollToCategory('gunun-menusu')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Günün Menüsü
+          </button>
+          
+          <button onclick="scrollToCategory('baslangiclar')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Başlangıç & Atıştırmalıklar
+          </button>
+          
+          <button onclick="scrollToCategory('fast-food')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Fast Food & Tost
+          </button>
+          
+          <button onclick="scrollToCategory('makarnalar')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Makarnalar
+          </button>
+          
+          <button onclick="scrollToCategory('kahvaltilar')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Kahvaltılar
+          </button>
+          
+          <button onclick="scrollToCategory('sandvicler')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Sandviçler
+          </button>
+          
+          <button onclick="scrollToCategory('tatlilar')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            Tatlılar
+          </button>
+          
+          <button onclick="scrollToCategory('icecekler')" class="category-btn text-left px-4 py-3 text-sm font-medium text-[#EADBB8] border-b-2 md:border-b-0 md:border-l-2 border-transparent hover:text-[#D4AF37] transition-all duration-300">
+            İçecekler
+          </button>
+
+        </div>
+      </aside>
+
+      <main class="flex-1 w-full space-y-20">
+        
+        <section id="gunun-menusu" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80" alt="Günün Menüsü" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <div>
+                <span class="bg-[#D4AF37] text-[#0A0908] text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider mb-2 inline-block">Her Gün Taze & Değişen</span>
+                <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Günün Menüsü</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative bg-gradient-to-br from-[#1A1715] to-[#0A0908] rounded-3xl p-8 border border-[#D4AF37]/20 shadow-[0_15px_35px_rgba(0,0,0,0.5)] text-center max-w-2xl mx-auto my-6">
+            <div class="w-16 h-16 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-2xl flex items-center justify-center text-white text-3xl mx-auto mb-4 shadow-lg">
+              <i class="ph-fill ph-instagram-logo"></i>
+            </div>
+            <h4 class="playfair text-2xl font-bold text-[#FDFBF7] mb-2">Bugün Menüde Ne Var?</h4>
+            <p class="text-sm text-[#EADBB8] mb-6 max-w-md mx-auto leading-relaxed">
+              Şefimizin bugüne özel hazırladığı enfes lezzetleri ve günün menüsünü kaçırmamak için Instagram hikayelerimize göz atın!
+            </p>
+            <a href="https://www.instagram.com/hayalrestaurantcafe" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-8 py-3 bg-[#D4AF37] text-[#0A0908] rounded-full hover:bg-[#EADBB8] transition-all duration-300 font-semibold shadow-xl hover:shadow-[#D4AF37]/30 hover:scale-105 transform">
+              <i class="ph ph-browser text-lg"></i> Günün Menüsünü Gör
+            </a>
+          </div>
+        </section>
+
+        <section id="baslangiclar" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=80" alt="Başlangıçlar" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Başlangıç ve Atıştırmalıklar</h3>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-6">
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Combo Tabağı</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">300 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Zeytinyağlı Yaprak Sarma <span class="text-xs text-[#EADBB8]/60 font-sans">(300 GR) Ve Yoğurt</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">İçli Köfte <span class="text-xs text-[#EADBB8]/60 font-sans">(Adet)</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">90 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ev Mantısı</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">60 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Peynirli Karışık Rulo Börek</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">150 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Çubuk Patates Kızartması</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">160 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Soğan Halkası</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">140 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Çıtır Peynir Çubukları</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">200 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Çıtır Fileto Tavuk</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">250 TL</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="fast-food" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" alt="Fast Food" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Fast Food & Tost Çeşitleri</h3>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-6">
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Hayal Burger</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">450 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Çıtır Tavuklu Burger</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">450 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Karışık Pizza</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">400 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Pizza Margherita</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">320 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Akdeniz Pizza</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Köfte Ekmek</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">250 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Köfte Servis</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">400 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Tavuk Schnitzel</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Kaşarlı Tost</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">150 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sucuklu Kaşarlı Tost</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">250 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Yengen</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">280 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ayvalık Tostu</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">300 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">İzmir Kumru</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sosisli Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">170 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Patso <span class="text-xs text-[#EADBB8]/60 font-sans">(Sade)</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">160 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Patso <span class="text-xs text-[#EADBB8]/60 font-sans">(Sosisli)</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">250 TL</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="makarnalar" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80" alt="Makarnalar" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Makarnalar</h3>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[100px] border border-dashed border-[#D4AF37]/20 rounded-2xl flex items-center justify-center p-6 text-sm text-[#EADBB8]/50 italic">
+            Bu kategorinin içerikleri yakında eklenecektir...
+          </div>
+        </section>
+
+        <section id="kahvaltilar" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1200&q=80" alt="Kahvaltılar" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Kahvaltılar</h3>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-6">
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Kahvaltı Tabağı <span class="text-xs text-[#EADBB8]/60 font-sans">(+18 Çeşit)</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Serpme Kahvaltı <span class="text-xs text-[#EADBB8]/60 font-sans">(+24 Çeşit)</span></span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">500 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Omlet / Sahanda Yumurta</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">120 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sahanda Sucuklu Yumurta</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">200 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sahanda Kıymalı Yumurta</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">200 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Menemen</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">200 TL</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="sandvicler" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=1200&q=80" alt="Sandviçler" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Sandviçler</h3>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-6">
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ciabatta Ekmekli Peynirli Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">150 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ciabatta Ekmekli Yumurta Peynirli Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">200 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ciabatta Ekmekli Hindi Füme Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">220 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ciabatta Ekmekli Jambonlu Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">350 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Kruvasanlı Peynirli Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">150 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Kruvasanlı Hindi Füme Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">250 TL</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 group">
+              <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Kruvasanlı Jambonlu Sandviç</span>
+              <div class="flex-1 border-b border-dashed border-[#D4AF37]/20 mx-2 relative top-[-4px]"></div>
+              <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37] whitespace-nowrap">300 TL</span>
+            </div>
+          </div>
+        </section>
+
+    <section id="tatlilar" class="menu-section scroll-mt-28">
+  <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80" alt="Tatlılar" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+      <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">Tatlılar & Dondurmalar</h3>
+    </div>
+  </div>
+
+  <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-10">
+
+    <!-- Dondurmalar -->
+    <div>
+      <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-5 flex items-center gap-2">
+        <span>🍦</span> Dondurmalar
+      </h4>
+
+      <div class="space-y-4">
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Külahta Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(1 Top)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">35 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sarma Kornet Külah Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(1 Top)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">40 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Servis Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(1 Top)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">40 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(100 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">70 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Kakaolu Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(100 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">80 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(250 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Kakaolu Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(250 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">160 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Kağıt Helvalı Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(5 Top)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">250 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(500 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">300 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Kakaolu Cup Dondurma <span class="text-xs text-[#EADBB8]/60 font-sans">(500 gr)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">350 TL</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Kruvasanlar -->
+    <div class="pt-4">
+      <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-5 flex items-center gap-2">
+        <span>🥐</span> Kruvasanlar
+      </h4>
+
+      <div class="space-y-4">
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Kremalı Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Nutellalı Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Sade Kremalı Meyveli Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Antep Fıstıklı Krema Dolgulu Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Antep Fıstıklı Nutella Dolgulu Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">200 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Antep Fıstıklı Kremalı Meyveli Kruvasan
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">200 TL</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Diğer Tatlılar -->
+    <div class="pt-4">
+      <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-5 flex items-center gap-2">
+        <span>🍰</span> Diğer Tatlılar
+      </h4>
+
+      <div class="space-y-4">
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Ekler
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">40 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            İzmir Bombası <span class="text-xs text-[#EADBB8]/60 font-sans">(Sade)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">70 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            İzmir Bombası <span class="text-xs text-[#EADBB8]/60 font-sans">(Fıstıklı)</span>
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">80 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Fırın Sütlaç
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Kakaolu Islak Kek
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Supangle
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Meyveli Puding
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Haytali
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Browni
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">200 TL</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-4 group">
+          <span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">
+            Aşure
+          </span>
+          <div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div>
+          <span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">220 TL</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+        <section id="icecekler" class="menu-section scroll-mt-28">
+          <div class="relative h-44 rounded-3xl overflow-hidden mb-8 shadow-xl">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=80" alt="İçecekler" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/60 to-transparent flex items-center p-8">
+              <h3 class="playfair text-3xl font-bold text-[#FDFBF7]">İçecekler & Kahveler</h3>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-[#1A1715] to-[#0A0908] border border-[#D4AF37]/10 rounded-3xl p-6 md:p-10 shadow-[0_20px_45px_rgba(0,0,0,0.6)] space-y-8">
+            
+            <div>
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>🥤</span> Soğuk İçecekler & Meşrubatlar
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Coca-Cola</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Fanta</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sprite</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Fuse Tea</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Red Bull</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">140 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Churchill</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">140 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sade Soda</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">60 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Meyve Aromalı Soda</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">70 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Şalgam <span class="text-xs text-[#EADBB8]/60 font-sans">(Acılı / Acısız)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">80 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Su <span class="text-xs text-[#EADBB8]/60 font-sans">(0.5 L)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">35 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Açık Ayran</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">60 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>🍋</span> Doğal & Ferahlatıcı İçecekler
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Taze Meyve Suyu</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Doğal Limonata</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Mojito <span class="text-xs text-[#EADBB8]/60 font-sans">(Alkolsüz)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Meyveli Ballı Atom</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">200 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>🧋</span> Soğuk Kahveler & Özel Soğuklar
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ice Nescafe <span class="text-xs text-[#EADBB8]/60 font-sans">(Sütlü / Sade)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">130 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ice Filtre Kahve</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ice Americano</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">160 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ice Caffe Latte</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">160 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Milkshake <span class="text-xs text-[#EADBB8]/60 font-sans">(Çeşitleri)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">180 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>☕</span> Espresso Bazlı Kahveler
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Espresso Single</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Espresso Double</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">140 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Americano</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Cappuccino</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Caffe Latte</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Vanilla Latte</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Caramel Latte</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Caffe Mocha</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Filtre Kahve</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">140 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>🇹🇷</span> Geleneksel Kahveler
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Türk Kahvesi</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">110 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sütlü Türk Kahvesi</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Damla Sakızlı Türk Kahvesi</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Dibek Kahvesi</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Menengiç Kahvesi</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>☕</span> Nescafe Çeşitleri
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Nescafe Sade</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Nescafe Sütlü</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">120 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>🍵</span> Çaylar
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Siyah Çay</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">50 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Yeşil Çay</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Bitki Çayları</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">100 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Meyveli Çay</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">70 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Atom <span class="text-xs text-[#EADBB8]/60 font-sans">(Kış Çayı)</span></span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">70 TL</span></div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <h4 class="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-bold mb-4 flex items-center gap-2">
+                <span>❄️</span> Kış Lezzetleri
+              </h4>
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Salep</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Sıcak Çikolata</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+                <div class="flex items-baseline justify-between gap-4 group"><span class="playfair text-lg md:text-xl font-medium text-[#FDFBF7] group-hover:text-[#D4AF37] transition-colors duration-300">Ballı Süt</span><div class="flex-1 border-b border-dashed border-[#D4AF37]/10 mx-2"></div><span class="playfair text-lg md:text-xl font-bold text-[#D4AF37]">150 TL</span></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Lenis Pürüzsüz Kaydırma Kurulumu
+    const lenis = new Lenis();
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Kategoriye Kaydırma
+    function scrollToCategory(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        lenis.scrollTo(element, {
+          offset: -110,
+          duration: 1.2
+        });
+      }
+    }
+
+    // Scroll Spy - Aktif Kategoriyi Takip Etme
+    const sections = document.querySelectorAll('.menu-section');
+    const navButtons = document.querySelectorAll('.category-btn');
+
+    window.addEventListener('scroll', () => {
+      let currentSectionId = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+
+      navButtons.forEach(button => {
+        button.classList.remove('active-category');
+        if (button.getAttribute('onclick').includes(currentSectionId)) {
+          button.classList.add('active-category');
+          
+          if (window.innerWidth < 768) {
+            button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        }
+      });
+    });
+
+    // İlk kategori yüklenirken aktif olsun
+    document.addEventListener("DOMContentLoaded", () => {
+      if(navButtons.length > 0) navButtons[0].classList.add('active-category');
+    });
+  </script>
+</body>
+</html> 
